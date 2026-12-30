@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Big board</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c9b6f2">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>
+const BOARD='https://claude.ai/artifact/7fs5wzqeFn8W1ACXWgK6nX';
+// opened from the installed icon: go straight to the board
+if(new URLSearchParams(location.search).has('app'))location.replace(BOARD);
+</script>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;box-sizing:border-box;background:#fff;color:#33235e;font:700 20px/1.4 Nunito,"Trebuchet MS",sans-serif;text-align:center}
+img{width:180px;border-radius:44px}h1{margin:0;font-size:42px;line-height:1.05}p{margin:0;max-width:17em}
+button,a{box-sizing:border-box;width:280px;min-height:60px;padding:16px;border:0;border-radius:30px;font:inherit;text-decoration:none;background:#33235e;color:#fff}a{background:#f1ebfb;color:#33235e}[hidden]{display:none}
+</style>
+</head>
+<body>
+<img src="icon-512.png" alt=""><h1>Big board</h1>
+<p id="t">Tap the menu at the top right of Chrome, then &ldquo;Add to home screen&rdquo;, then &ldquo;Install&rdquo;.</p>
+<button id="b" hidden>Install</button><a id="o">Open the board</a>
+<script>
+const b=document.getElementById('b'),t=document.getElementById('t');document.getElementById('o').href=BOARD;let ask;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;b.hidden=false;t.textContent='Tap Install to put it on your home screen.'});
+b.onclick=()=>{ask.prompt();b.hidden=true};
+addEventListener('appinstalled',()=>{b.hidden=true;t.textContent='Installed! You will find it on your home screen or in your app list.'});
+</script>
+</body>
+</html>
